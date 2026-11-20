@@ -10,9 +10,9 @@ Write this file in the current folder. R = required, O = optional (skip the bloc
 **Knock-out:** <reason with the JD quote and what the resume lacks>  (O: only if verified)
 
 ## Panel scores                                                     (R)
-<paste the recruiter table from score.py>
+<recruiter table from scoring.md step 5>
 
-<paste the section table from score.py>
+<section table from scoring.md step 5>
 
 ## Where the panel disagrees                                        (O: only if spread > 3.0)
 <highest and lowest recruiter, their scores, the reason each gave, which view you trust and why>

@@ -20,7 +20,9 @@ MAX_DESCRIPTION=1024
 MAX_INSTRUCTIONS=8000
 
 # knowledge file -> path inside the skill folder
-KNOWLEDGE="references/panel.md references/scoring.md references/report.md references/rebuild.md references/latex.md references/writing.md roles/recruiter.md roles/interviewer.md scripts/score.py"
+KNOWLEDGE="references/panel.md references/scoring.md references/report.md references/rebuild.md references/latex.md references/writing.md roles/recruiter.md roles/interviewer.md"
+# score.py lives in the gem folder only (the plugin directory takes no scripts)
+GEM_EXTRA="score.py"
 
 fail() { echo "package-recruiter.sh: $*" >&2; exit 1; }
 
@@ -68,7 +70,7 @@ instr_len="$(count_chars "$PACK_DIR/instructions.md")"
 for f in $KNOWLEDGE; do
   [ -f "$SKILL_DIR/$f" ] || fail "missing source file $SKILL_DIR/$f"
 done
-for d in roles references scripts; do
+for d in roles references; do
   [ -d "$SKILL_DIR/$d" ] || fail "missing folder $SKILL_DIR/$d"
 done
 
@@ -78,7 +80,7 @@ trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/skill/recruiter" "$stage/gem"
 cp "$SKILL_DIR/SKILL.md" "$stage/skill/recruiter/SKILL.md"
-for d in roles references scripts; do
+for d in roles references; do
   mkdir -p "$stage/skill/recruiter/$d"
   find "$SKILL_DIR/$d" -type f ! -name '*.pyc' ! -name '.DS_Store' ! -path '*/__pycache__/*' -print0 |
     while IFS= read -r -d '' src; do
@@ -92,13 +94,17 @@ cp "$PACK_DIR/instructions.md" "$stage/gem/instructions.md"
 for f in $KNOWLEDGE; do
   cp "$SKILL_DIR/$f" "$stage/gem/${f##*/}"
 done
+for f in $GEM_EXTRA; do
+  [ -f "$PACK_DIR/$f" ] || fail "missing $PACK_DIR/$f"
+  cp "$PACK_DIR/$f" "$stage/gem/$f"
+done
 
 # --- build ---
 mkdir -p "$DIST"
 rm -f "$SKILL_ZIP" "$GEM_ZIP"
 make_zip "$SKILL_ZIP" "$stage/skill" recruiter
 gem_files=(instructions.md)
-for f in $KNOWLEDGE; do gem_files+=("${f##*/}"); done
+for f in $KNOWLEDGE $GEM_EXTRA; do gem_files+=("${f##*/}"); done
 make_zip "$GEM_ZIP" "$stage/gem" "${gem_files[@]}"
 
 # --- report ---

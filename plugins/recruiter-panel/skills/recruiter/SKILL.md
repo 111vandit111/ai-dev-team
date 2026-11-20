@@ -40,7 +40,7 @@ Write: .resume-review/recruiters/<id>.md
 Each returns ≤ 10 lines. If one returns `BLOCKED` or leaves no score line, run that persona yourself. **No sub-agents:** play each persona yourself, one after another, each judged fresh from its block in `<skills folder>/recruiter/references/panel.md`, writing the same files.
 
 ## 4. Score
-Run `python3 <skills folder>/recruiter/scripts/score.py .resume-review/recruiters/*.md`. It prints the tables, `final`, `verdict`, `spread`, `outliers`, `knockout` and `partial`. If it exits 2, fix the named file (rerun that recruiter) and run again. Use `--allow-partial` only when a recruiter truly failed, and say so in the report. If python3 is missing, compute by hand with the steps in `<skills folder>/recruiter/references/scoring.md`.
+Read the score line in each `.resume-review/recruiters/*.md` and follow "Working out the score" in `<skills folder>/recruiter/references/scoring.md`. It checks each line, then gives the tables, `final`, `verdict`, `spread`, `outliers`, `knockout` and `partial`. If a line is invalid, rerun that recruiter. Score with fewer than six only when a recruiter truly failed, and say so in the report.
 
 **Verify every knock-out yourself.** For `Required:` the quote must be in the JD (or the stated must-have in `role.md`), and the resume must really lack it. For `Unreadable:` check `.resume-review/resume.txt` itself. If confirmed, the verdict is **Reject** with the reason shown, whatever the score. If not, drop it and say it was rejected. Gaps, short tenures and missing nice-to-haves never count. If the spread is above 3.0, note the outliers for the report.
 
@@ -71,10 +71,10 @@ Read `<skills folder>/recruiter/references/writing.md` first and run its gate on
 Only after the rebuild question is settled (the rebuild reads `resume.txt`), tell the user `.resume-review/` (including `.resume-review/source/`) holds their personal data and offer to delete it. If you are inside a git repo, suggest adding `.resume-review/`, `resume-review.md`, `resume-rebuild.md` and `resume-fixed.tex` to `.gitignore`.
 
 ## Chat apps (no shell or file system)
-Use this when you cannot run shell commands or write files in a working folder. Skip step 1. Paths below are in the skill's own `references/`, `roles/`, `scripts/` folders.
+Use this when you cannot run shell commands or write files in a working folder. Skip step 1. Paths below are in the skill's own `references/` and `roles/` folders.
 - **Resume:** the uploaded file or pasted text. **LaTeX source:** ask once for the LaTeX/Overleaf source as in step 2 (a `.tex` or pasted LaTeX). **Target:** step 2's rules (JD, else position and company). Search the web only if you can; otherwise use general knowledge and say so.
 - **Recruiters:** play the 6 personas one after another from `references/panel.md`, each judged fresh. Keep notes in the conversation. End each with the JSON score line exactly as `roles/recruiter.md` says.
-- **Score:** with code execution, save each recruiter's json block as its own file (`ats.md`, `skim.md`, `tech.md`, `hm.md`, `agency.md`, `skeptic.md`) and run `python3 scripts/score.py ats.md skim.md tech.md hm.md agency.md skeptic.md`. One file each, because score.py keeps only the last json block per file. Without it, compute by hand per `references/scoring.md` and show the working.
+- **Score:** follow "Working out the score" in `references/scoring.md` and show the working.
 - **Interviewers:** play the 3 personas, then pick 5-10 questions as in step 6.
 - **LaTeX:** if a source was given, apply `references/latex.md`, print the change list and the full updated LaTeX in a code block, and offer `resume-fixed.tex` as a file if the app can make one.
 - **Report:** print it in chat per `references/report.md`. If the app can make downloadable files, also offer `resume-review.md` (and `resume-rebuild.md`).

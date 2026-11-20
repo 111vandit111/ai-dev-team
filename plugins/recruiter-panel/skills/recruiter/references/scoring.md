@@ -1,6 +1,6 @@
 # Scoring
 
-Every recruiter scores the same 7 sections on 0-10. `scripts/score.py` does the math. The recruiter's own weights are in its block in `panel.md`.
+Every recruiter scores the same 7 sections on 0-10. You work out the panel score with the steps below. The recruiter's own weights are in its block in `panel.md`.
 
 ## Sections
 | key | Section | Covers |
@@ -41,10 +41,10 @@ Use one decimal only when it helps (6.5). Give a reason with the quoted line for
 | panel weight | 0.15 | 0.15 | 0.20 | 0.25 | 0.10 | 0.15 |
 
 ## Math
-- Recruiter score = sum(section x weight) / sum(weights used), one decimal.
-- Final = sum(panel weight x unrounded recruiter score), rounded half-up to one decimal (7.45 becomes 7.5).
+- Recruiter score = sum(section x weight) / sum(weights used), rounded half-up to one decimal.
+- Final = sum(panel weight x unrounded recruiter score) / sum(panel weights of the recruiters scored), rounded half-up to one decimal (7.45 becomes 7.5). With all six recruiters the divisor is 1.
 - Verdict from the rounded final: 7.5 or more **Accept**, 6.0-7.4 **Maybe**, below 6.0 **Reject**.
-- `score.py` ignores knock-outs when it picks the verdict. The orchestrator sets Reject only after verifying a knock-out.
+- Knock-outs never change the computed verdict. The orchestrator sets Reject only after verifying a knock-out.
 - Spread = highest minus lowest recruiter score (the one-decimal scores).
 
 ## Knock-out
@@ -64,7 +64,33 @@ The last fenced `json` block in each recruiter file. All 7 keys are required; a 
 ```
 Knock-out string: `Required: "<quoted JD item>" - <what the resume lacks>` or `Unreadable: <why>`.
 
-## If python3 is missing
-1. Per recruiter: multiply each score by its weight, add them, divide by the sum of the weights used (leave out `absent-ok`). Round to one decimal.
-2. Final: multiply each unrounded recruiter score by its panel weight, add, round half-up to one decimal.
-3. Pick the verdict from the bands above; take the spread; build the two tables by hand.
+## Working out the score
+Use exact arithmetic and keep every unrounded value until the last step. If you can run code, you may check the sums with a one-off calculation, but show the working either way.
+
+1. **Check each score line.** Take the last fenced `json` block with an `"id"` in each recruiter file. The id must be one of `ats`, `skim`, `tech`, `hm`, `agency`, `skeptic`, used once. `sections` must hold exactly the 7 keys, each a number 0-10 or `"absent-ok"`, and not all `"absent-ok"`. `knockout` is `null` or a non-empty string. If a line breaks a rule, rerun that recruiter. Score with fewer than six only when a recruiter truly failed, and say so in the report.
+2. **Per recruiter:** multiply each score by its weight, add them, divide by the sum of the weights used (leave out `absent-ok`). Keep this unrounded value for step 3; round half-up to one decimal for the tables and the spread.
+3. **Final:** multiply each unrounded recruiter score by its panel weight, add, divide by the sum of the panel weights used, round half-up to one decimal.
+4. **Verdict, spread, outliers:** pick the verdict from the bands above. Spread = highest minus lowest rounded recruiter score. If it is above 3.0, name both recruiters.
+5. **Write the result** in this shape (it goes into the report):
+
+```
+| Recruiter | Score | Knock-out |
+|---|---:|---|
+| ats | 7.2 | none |
+...
+
+| Section | ats | skim | tech | hm | agency | skeptic | Avg |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Header & contact | 8 | 7 | 7 | 8 | 7 | 7 | 7.3 |
+...
+(`n/a` for absent-ok, `-` for a missing recruiter; Avg leaves both out)
+
+final: 7.1
+verdict: Maybe
+spread: 1.4
+outliers: none            (or: hm 8.6 (high), ats 5.2 (low))
+knockout: none            (or one line per claim: knockout: <id>: <text>)
+partial: none             (or: partial: missing <ids>)
+```
+
+Worked example (hm): header 7 x 0 + summary 6.5 x 10 + experience 7 x 45 + skills 8 x 10 + education 6 x 5 + formatting 7 x 15 = 595; projects is `absent-ok`, so divide by 100 - 15 = 85: 595 / 85 = 7.0.
