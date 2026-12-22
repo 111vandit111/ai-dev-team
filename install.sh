@@ -18,6 +18,14 @@ REPO_URL="https://github.com/111vandit111/ai-dev-team"
 # Each skill is self-contained; all three are still installed together.
 SKILLS="agent-team research recruiter"
 
+# plugin_name_of <skill>: the plugin's name in the marketplace (differs from its folder for agent-team)
+plugin_name_of() {
+  case "$1" in
+    agent-team) echo buildsquad ;;
+    *) plugin_of "$1" ;;
+  esac
+}
+
 # plugin_of <skill>: the plugin folder that holds the skill
 plugin_of() {
   case "$1" in
@@ -65,7 +73,7 @@ if [ "$uninstall" = 1 ]; then
   done
   if [ "$claude" = 1 ] && command -v claude >/dev/null 2>&1; then
     for skill in $SKILLS; do
-      claude plugin uninstall "$(plugin_of "$skill")@ai-dev-team" || true
+      claude plugin uninstall "$(plugin_name_of "$skill")@ai-dev-team" || true
     done
   fi
   exit "$rc"
@@ -135,7 +143,7 @@ if [ "$claude" = 1 ]; then
   command -v claude >/dev/null 2>&1 || { echo "install.sh: the claude CLI isn't installed" >&2; exit 1; }
   claude plugin marketplace add 111vandit111/ai-dev-team
   for skill in $SKILLS; do
-    claude plugin install "$(plugin_of "$skill")@ai-dev-team"
+    claude plugin install "$(plugin_name_of "$skill")@ai-dev-team"
   done
 elif command -v claude >/dev/null 2>&1; then
   echo "Claude Code found: add --claude to also install the plugins (effort-level workers; add ai-dev-team-office for the live office pane and git-write block)."

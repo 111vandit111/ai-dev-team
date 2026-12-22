@@ -18,19 +18,19 @@ curl -fsSL https://raw.githubusercontent.com/111vandit111/ai-dev-team/main/insta
 
 ```
 /plugin marketplace add 111vandit111/ai-dev-team
-/plugin install ai-dev-team@ai-dev-team
+/plugin install buildsquad@ai-dev-team
 /plugin install research-team@ai-dev-team
 /plugin install recruiter-panel@ai-dev-team
 ```
 
 | Plugin | Skill | What it adds |
 |---|---|---|
-| `ai-dev-team` | `agent-team` | The build pipeline, plus effort-level workers (the in-Claude office pane and git guard are in the separate `ai-dev-team-office` plugin) |
+| `buildsquad` | `agent-team` | The build pipeline, plus effort-level workers (the in-Claude office pane and git guard are in the separate `ai-dev-team-office` plugin) |
 | `ai-dev-team-office` | none | Optional add-on, install from this repo only (not in the directory): office band and pane in Claude Code, plus a guard that blocks git commits during a run |
 | `research-team` | `research` | Sourced, cross-checked web research with parallel researchers (read-only) |
 | `recruiter-panel` | `recruiter` | Resume review panel and interview prep |
 
-**Upgrading from 0.11.** The `research` and `recruiter` skills moved out of `ai-dev-team` into their own plugins. Install `research-team` and `recruiter-panel` to keep them.
+**Upgrading from 0.11.** The `research` and `recruiter` skills moved out of `buildsquad` into their own plugins. Install `research-team` and `recruiter-panel` to keep them.
 
 Other options (`./install.sh --help`): `--project` installs into this project's `.agents/skills`, `--dir PATH` installs into any skills folder (for example `~/.kiro/skills`), `--claude` also installs the Claude Code plugin, `--link` symlinks for development, and `--uninstall` removes it.
 
@@ -218,7 +218,3 @@ Shared files (`roles/researcher.md` and the platform files) are edited under `pl
 ## License
 
 MIT
-
-## Plugin directory build
-
-`plugins/buildsquad` is a copy of the agent-team skill with no workers, hooks or scripts, so it passes the plugin directory's policy (submit that folder). Do not edit it by hand: edit `plugins/ai-dev-team/skills/agent-team/` and run `scripts/sync-shared.sh`. Local installs keep using `ai-dev-team`, which keeps its effort-level workers.

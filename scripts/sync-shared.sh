@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies the shared skill files from their source of truth (plugins/ai-dev-team/skills/agent-team/)
-# into the research-team and recruiter-panel plugins, and the whole skill into buildsquad.
+# into the research-team and recruiter-panel plugins.
 #
 #   ./scripts/sync-shared.sh           copy
 #   ./scripts/sync-shared.sh --check   write nothing; list copies that differ or are missing (exit 1)
@@ -12,7 +12,6 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 SRC="plugins/ai-dev-team/skills/agent-team"
 RESEARCH="plugins/research-team/skills/research"
 RECRUITER="plugins/recruiter-panel/skills/recruiter"
-CREW="plugins/buildsquad/skills/agent-team"   # directory-safe copy of the whole skill (no agents, hooks or scripts)
 
 CHECK=0
 case "${1:-}" in
@@ -31,10 +30,6 @@ for f in "$SRC"/references/platforms/*.md; do
   b="$(basename "$f")"
   PAIRS+=("$f|$RESEARCH/references/platforms/$b" "$f|$RECRUITER/references/platforms/$b")
 done
-
-while IFS= read -r f; do
-  PAIRS+=("$f|$CREW/${f#"$SRC"/}")
-done < <(find "$SRC" -type f ! -name .DS_Store | sort)
 
 bad=0
 for pair in "${PAIRS[@]}"; do
