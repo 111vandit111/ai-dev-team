@@ -33,7 +33,6 @@ Every new sub-agent costs thousands of tokens before it does anything. So:
 ## Starting a sub-agent
 Take the model and effort from the config (for a role) or from the task (for a builder). Then follow `config.subagents.mode`:
 - **native:** your tool's sub-agent feature, passing the model and effort the way your platform file says.
-- **headless:** fill `{model}`, `{effort}` and `{prompt}` in `config.subagents.command`, with `{prompt}` in single quotes. Run each one in the background with its output in `.agent-team/runs/<id>.log`, wait for all of them, then read only the last 15 lines of each log.
 - **none:** play the role yourself after reading its role file. The model and effort can't change, but every other rule still applies.
 
 The prompt is always short:
@@ -55,7 +54,7 @@ Role file: <absolute path of this skill's folder>/roles/<role>.md
 | `backend.md` | the existing backend's conventions (backend work only) |
 | `style.md` | the repo's code style and the user's style decisions; kept across runs |
 | `notes.md` | shared findings: read before exploring, append after |
-| `tests/`, `runs/` | test files and Playwright; headless sub-agent logs |
+| `tests/`, `runs/` | test files and Playwright; sub-agent logs |
 | `log.md` | one line per event, read by the office viewer |
 | `RUNNING` | a lock that exists while a run is active |
 | `COMMIT_MSG.txt` | the proposed commit message |

@@ -24,7 +24,6 @@ Save them as `models` and `efforts`.
 Set `subagents.mode` from your platform file:
 
 - `native`: your tool starts sub-agents itself and can give each one a model (and effort, if it has them).
-- `headless`: you start your tool's command-line mode as a background process for each sub-agent. Set `subagents.command` to the template from your platform file, using the placeholders `{model}`, `{effort}` and `{prompt}`. **Ask the user first.** These runs edit files without asking each time, so use the narrowest permission flags the platform file gives.
 - `none`: you run every role yourself, one after another. Model and effort can't change mid-run, but everything else still applies.
 
 ## 4. Roles and presets: one table, like a model picker

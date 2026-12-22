@@ -5,6 +5,5 @@
 - **Efforts.** Ask whether the tool has reasoning or effort levels. If not, use `[]`.
 - **Sub-agents**, in order of preference:
   1. `native`, if you have a tool that starts sub-agents (often named agent, task, delegate or subagent) and it accepts a model.
-  2. `headless`, if the tool has a non-interactive command-line mode with a model flag (check `<tool> --help`). Use the narrowest flag that allows file edits, and only with the user's OK.
-  3. `none`: run the roles yourself, one after another.
+  2. `none`: run the roles yourself, one after another.
 - **Asking the user.** Ask in chat with numbered options.

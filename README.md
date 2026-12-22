@@ -82,14 +82,14 @@ preflight ─► size ─► plan ─► builders (parallel, by wave) ─► bui
 | Tool | Sub-agents | Model per task |
 |------|-----------|----------------|
 | Claude Code | native (plugin workers) | ✓ model and effort |
-| Codex | native (spawned `worker` agents), or `codex exec` | ✓ model and reasoning effort |
-| Gemini CLI | headless `gemini -m … -p …`, or one agent file per model | ✓ model |
-| OpenCode | `mode: subagent` agents, or `opencode run -m …` | ✓ model |
+| Codex | native (spawned `worker` agents) | ✓ model and reasoning effort |
+| Gemini CLI | one agent file per model, or roles run one after another | ✓ model |
+| OpenCode | `mode: subagent` agents | ✓ model |
 | GitHub Copilot CLI | custom agents with `model` and `reasoning-effort` | ✓ model and effort |
-| Cursor | Cursor CLI `agent -p --model …`; in the editor, roles run one after another | ✓ with the CLI |
-| Anything else | its sub-agent feature or headless mode if it has one; otherwise one after another | depends on the tool |
+| Cursor | native when your Cursor version supports it; otherwise roles run one after another | depends on version |
+| Anything else | its sub-agent feature if it has one; otherwise one after another | depends on the tool |
 
-Headless runs edit files without asking each time, so the skill asks for your OK first and uses the narrowest permission flags. Details are in [`references/platforms/`](plugins/ai-dev-team/skills/agent-team/references/platforms).
+The skill never starts another agent process on its own and never adds flags that skip permission prompts. Details are in [`references/platforms/`](plugins/ai-dev-team/skills/agent-team/references/platforms).
 
 ## Matches your code style
 

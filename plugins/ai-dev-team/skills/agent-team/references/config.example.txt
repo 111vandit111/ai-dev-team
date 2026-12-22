@@ -2,8 +2,7 @@
   "version": 4,
   "tool": "",
   "subagents": {
-    "mode": "native",
-    "command": ""
+    "mode": "native"
   },
   "models": [],
   "efforts": [],
