@@ -2,7 +2,7 @@
 
 Follow this only when `.agent-team/config.json` is missing or its `version` isn't `4`. It runs once per project, and its result is reused by every later run.
 
-Write the config with exactly the shape of `config.example.json` (same keys and nesting; don't rename, add or flatten keys).
+Write the config with exactly the shape of `config.example.txt` (same keys and nesting; don't rename, add or flatten keys).
 
 ## 1. Your tool
 
