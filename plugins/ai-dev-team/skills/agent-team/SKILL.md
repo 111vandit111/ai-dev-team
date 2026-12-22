@@ -59,6 +59,7 @@ Role file: <absolute path of this skill's folder>/roles/<role>.md
 | `log.md` | one line per event, read by the office viewer |
 | `RUNNING` | a lock that exists while a run is active |
 | `COMMIT_MSG.txt` | the proposed commit message |
+| `docs/LEDGER.md` | one entry per feature: why, decisions, files, evidence. In the project root, **committed**, unlike the rest (`references/ledger.md`) |
 
 `log.md` lines, one per event (sub-agent started or finished, or your step changes):
 `- HH:MM:SS | <agent id or main> | <role> | <model> | <effort> | <step|start|done|failed|retry> | <tokens or -> | <short note>`
@@ -102,6 +103,8 @@ For S, write the plan yourself (`tasks/T1.md` header includes `kind`). Build `st
 
 If `plan.md` has "Research questions", do Step 2b first. Show the user `plan.md`'s table and any items under "Needs user decision". Ask once: approve it, change any model, effort or the size, or edit it. Ask each `style:` item as its own question (options: keep the repo's way (default) / use the recommendation) and record the answer per `references/code-style.md` (step 3 format, step 6): add a Decisions line and set the area's status to `decided`, for both "use: <recommended>" and "keep repo way". No answer, "no" or skipped is recorded as keep repo way, so a decided area is never asked again. After a "use" answer, resume the planner (for S, edit `tasks/T1.md` yourself) so affected task files say the decided way; task files must never contradict `style.md`. Don't ask again unless something is blocked.
 
+**Why step.** After approval, follow `references/ledger.md`: ask the three Why questions in one go (skip them if the request already states the why), then add the entry to `docs/LEDGER.md` with Status `planned`. XS skips this step; its entry is written in Step 6 only.
+
 ## Step 2b: Research (only when `plan.md` has "Research questions")
 Start one researcher per row (at most 3) at once, using `roles.researcher` (if missing, use `roles.planner`'s pair). Each prompt names the question and its output file: `.agent-team/research/R<n>.md`. Then resume the planner with the file paths so it folds the findings into the tasks, and show the plan as above. For an S job with no planner, you may start one researcher yourself when a fact is needed.
 
@@ -130,6 +133,8 @@ Read `git status --short` and `git diff --stat` (leaving out `.agent-team/`), pl
 
 - <change and why>
 ```
+Add the entry to `docs/LEDGER.md` if none exists (XS: one-line entry per `references/ledger.md`), otherwise update it: Status, Files (from `git status --short` and `git diff --stat`), Evidence (only results from Steps 4-5, else `unverified`), Decisions. Tell the user the ledger changed and is part of the commit.
+
 Delete `.agent-team/RUNNING`. Show the user the message and how to commit it themselves; don't run it:
 `git add -A && git commit -F .agent-team/COMMIT_MSG.txt`
 
@@ -146,6 +151,7 @@ Report in 12 lines or fewer:
 - the sub-agents used, with tokens per agent where your tool reports them, and the total
 - retries
 - verification results, including anything BLOCKED
+- the ledger entry id and status
 - the commit message block
 
 If the run stops early for any reason, still delete `.agent-team/RUNNING`.

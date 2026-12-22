@@ -56,7 +56,7 @@ Fill `commands` only with commands that exist, such as scripts present in `packa
 
 ## 6. Git guard
 
-Ask once: "Install a git guard so nothing can commit or push while the team runs?" (recommended). If yes, run `sh <this skill's folder>/scripts/git-guard.sh install` and set `gitGuard` to `true`. It adds a few lines to `.git/hooks/pre-commit` and `pre-push`, which works with every tool because git itself refuses. If it reports that hooks are managed elsewhere (husky, `core.hooksPath`), show the user its message.
+Ask once: "Install a git guard so nothing can commit or push while the team runs?" (recommended). If yes, and `<this skill's folder>/scripts/git-guard.sh` exists (`install.sh` puts it there), run `sh <that path> install` and set `gitGuard` to `true`. It adds a few lines to `.git/hooks/pre-commit` and `pre-push`, which works with every tool because git itself refuses. If it reports that hooks are managed elsewhere (husky, `core.hooksPath`), show the user its message. If the file is missing (the Claude Code plugin ships no scripts), suggest the optional `ai-dev-team-office` plugin, which blocks git writes with a hook, or `tools/git-guard.sh` from the ai-dev-team repository; leave `gitGuard` `false`.
 
 ## 7. UI tooling
 
@@ -74,4 +74,4 @@ If the project has a backend, check that `commands.test` runs its tests and how 
 
 ## 8. The office
 
-Tell the user once: they can watch the team work in a side terminal with `python3 <this skill's folder>/scripts/office.py`. It reads `.agent-team/log.md` and costs no tokens. Claude Code plugin users also get a built-in pane.
+Tell the user once: they can watch the team work in a side terminal with `python3 <this skill's folder>/scripts/office.py` (installed by `install.sh`; otherwise `tools/office.py` in the ai-dev-team repository). It reads `.agent-team/log.md` and costs no tokens. In Claude Code, the optional `ai-dev-team-office` plugin draws a built-in pane.

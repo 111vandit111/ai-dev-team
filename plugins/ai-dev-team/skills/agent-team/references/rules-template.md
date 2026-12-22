@@ -28,7 +28,7 @@ Template for the agent-team skill. When generating a project's rules.md:
 12. Dates are stored in UTC; convert to local time only for display.
 
 ## Security
-13. No secrets, tokens or credentials in code, logs or commits. Read them from environment/config.
+13. No secrets, tokens or credentials in code, logs or commits. Take them from the app's own config, and use fake values such as `YOUR_API_KEY` in samples and docs.
 14. Parameterised queries only — no string-built SQL/shell commands with user input.
 15. Escape/encode output to prevent XSS; never render raw user HTML.
 16. Check authorisation on every server-side action, not only in the UI.

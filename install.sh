@@ -112,6 +112,15 @@ for skill in $SKILLS; do
   fi
 done
 
+# The office viewer and git guard live outside the plugins (the plugin directory takes no scripts).
+tools_dest="$target/agent-team/scripts"
+if [ "$link" = 1 ]; then
+  echo "Office viewer and git guard: $src_root/tools/ (not linked into the skill)"
+else
+  mkdir -p "$tools_dest"
+  cp "$src_root/tools/office.py" "$src_root/tools/git-guard.sh" "$tools_dest/"
+fi
+
 if [ "$target" = "$HOME/.agents/skills" ]; then
   echo "Codex, Gemini CLI, Cursor, OpenCode and GitHub Copilot will find them there."
 fi
@@ -129,7 +138,7 @@ if [ "$claude" = 1 ]; then
     claude plugin install "$(plugin_of "$skill")@ai-dev-team"
   done
 elif command -v claude >/dev/null 2>&1; then
-  echo "Claude Code found: add --claude to also install the plugins (effort-level workers, live office pane, git-write block)."
+  echo "Claude Code found: add --claude to also install the plugins (effort-level workers; add ai-dev-team-office for the live office pane and git-write block)."
 fi
 
 command -v graphify >/dev/null 2>&1 || echo "Next: install graphify (pip install graphifyy); the team needs a knowledge graph of your project."

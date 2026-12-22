@@ -14,6 +14,7 @@ For an open choice that needs outside facts (best library, current best practice
 3. Only then open files, at the line ranges the graph points to. Never scan the whole repo.
 4. Read `rules.md` and `.agent-team/config.json` (`allowed.models`, `allowed.efforts`, `presets`).
 5. Read `.agent-team/style.md`. If it is missing, build it from the existing code per `references/code-style.md`.
+6. Read the last 5 entries of `docs/LEDGER.md` (if it exists). Don't duplicate or contradict past features; note any conflict under "Needs user decision". The orchestrator uses them to suggest Why answers.
 
 ## Choosing model and effort per task
 Any model can be paired with any effort from `allowed`. Use `presets` as a guide, not a limit:

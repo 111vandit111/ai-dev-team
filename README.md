@@ -97,6 +97,10 @@ On planning, the team reads your code and writes `.agent-team/style.md`: how you
 
 If a convention would make a task worse (for example, the repo never uses recursion and the task walks a tree), the team asks you once and recommends a better structure. Say no, or skip the question, and the repo's way stays the default for every agent. Decisions are remembered in `style.md`, so they are never asked twice. Existing code is not restyled.
 
+## Project ledger
+
+`docs/LEDGER.md` is a running log of features in your project. Before building, the skill asks why the work matters and suggests answers you can pick or edit. Each entry records the goal, decisions, files, and evidence. Evidence only lists commands that were actually run with their pass or fail result, and otherwise says `unverified`. The ledger is committed, so teammates and other tools can read it.
+
 ## How it saves tokens
 
 - **Knowledge graph first.** Agents query a [graphify](https://github.com/Graphify-Labs/graphify) graph of your code instead of reading files.
@@ -140,7 +144,7 @@ In a chat app the six recruiters and three interviewers run one after another in
 
 ## Guardrails
 
-- **Nothing gets committed.** An optional git guard makes git itself refuse commits and pushes while a run is active, whichever AI tool is running. The Claude Code plugin also blocks git writes with a hook.
+- **Nothing gets committed.** An optional git guard makes git itself refuse commits and pushes while a run is active, whichever AI tool is running. In Claude Code, the optional `ai-dev-team-office` plugin also blocks git writes with a hook.
 - **No paid libraries.** The order of preference is what the project already uses, then the standard library, then free open-source. A paid option only ever reaches you as a question, next to the free alternatives.
 - **Consistent design.** New UI has to match your existing pages, components and design tokens.
 - **Checked backend changes.** Changed API endpoints are tested, and schema changes are checked by applying migrations, next to the UI layout checks.
@@ -152,6 +156,8 @@ In a chat app the six recruiters and three interviewers run one after another in
 ```bash
 python3 ~/.agents/skills/agent-team/scripts/office.py
 ```
+
+`install.sh` puts the viewer there. With only the Claude Code plugins, run `tools/office.py` from a clone of this repository.
 
 Every agent is a person at a desk, and the main agent sits at the center desk. Each desk shows the agent's role, model, effort, status and tokens. The viewer reads the team's log file, so it costs no tokens.
 
@@ -212,3 +218,7 @@ Shared files (`roles/researcher.md` and the platform files) are edited under `pl
 ## License
 
 MIT
+
+## Plugin directory build
+
+`plugins/buildsquad` is a copy of the agent-team skill with no workers, hooks or scripts, so it passes the plugin directory's policy (submit that folder). Do not edit it by hand: edit `plugins/ai-dev-team/skills/agent-team/` and run `scripts/sync-shared.sh`. Local installs keep using `ai-dev-team`, which keeps its effort-level workers.
